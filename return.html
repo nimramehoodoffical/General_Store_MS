@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Return Center</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .status-dot { height: 6px; width: 6px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .header-gradient { background: linear-gradient(135deg, #e11d48 0%, #be123c 40%, #701a75 100%); }
+  
+  /* Blur transition for dashboard */
+  #mainContent { transition: filter 0.4s ease, transform 0.4s ease; }
+  .is-blurred { filter: blur(10px); transform: scale(0.97); pointer-events: none; }
+</style>
+</head>
+
+<body class="bg-slate-50 min-h-screen pb-20 overflow-x-hidden">
+
+<div id="mainContent">
+  <div class="header-gradient pt-16 pb-24 px-10">
+    <div class="max-w-6xl mx-auto flex justify-between items-start">
+      <div>
+        <span class="bg-white/20 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Returns Suite</span>
+        <h1 class="text-4xl font-extrabold text-white mt-4 tracking-tight">Return Center</h1>
+        <p class="text-rose-100/80 mt-2 font-medium">Track and manage product returns easily.</p>
+      </div>
+
+      <button onclick="document.getElementById('returnModal').classList.replace('hidden', 'flex'); document.getElementById('mainContent').classList.add('is-blurred');" 
+        class="bg-white text-rose-600 px-6 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg hover:scale-105 transition">
+        <span class="text-xl leading-none">+</span> New Return
+      </button>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-10 -mt-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+        <p class="text-xs font-bold text-slate-400 uppercase">Total Returns</p>
+        <p class="text-3xl font-bold text-slate-800 mt-1">32</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+        <p class="text-xs font-bold text-slate-400 uppercase">Pending</p>
+        <p class="text-3xl font-bold text-amber-500 mt-1">8</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+        <p class="text-xs font-bold text-slate-400 uppercase">Approved</p>
+        <p class="text-3xl font-bold text-emerald-500 mt-1">20</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+        <p class="text-xs font-bold text-slate-400 uppercase">Rejected</p>
+        <p class="text-3xl font-bold text-rose-500 mt-1">4</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 border-b">
+          <tr>
+            <th class="px-8 py-4 font-bold text-slate-400 uppercase tracking-tighter">Product</th>
+            <th class="px-8 py-4 font-bold text-slate-400 uppercase tracking-tighter">Customer</th>
+            <th class="px-8 py-4 font-bold text-slate-400 uppercase tracking-tighter">Status</th>
+            <th class="px-8 py-4 font-bold text-slate-400 uppercase tracking-tighter">Date</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-50">
+          <tr class="hover:bg-rose-50/50 transition">
+            <td class="px-8 py-6 font-semibold text-slate-700">Wireless Mouse</td>
+            <td class="px-8 py-6 text-slate-600">John Doe</td>
+            <td class="px-8 py-6">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">
+                <span class="status-dot bg-amber-500 animate-pulse"></span> Pending
+              </span>
+            </td>
+            <td class="px-8 py-6 italic text-slate-400">Feb 23, 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="returnModal" class="fixed inset-0 bg-white/10 backdrop-blur-md hidden items-center justify-center p-6 z-50"
+     onclick="if(event.target === this) { this.classList.replace('flex', 'hidden'); document.getElementById('mainContent').classList.remove('is-blurred'); }">
+
+  <div class="bg-white rounded-[2.5rem] shadow-2xl p-10 max-w-md w-full relative animate-in zoom-in duration-300 border border-slate-100">
+
+    <button onclick="document.getElementById('returnModal').classList.replace('flex', 'hidden'); document.getElementById('mainContent').classList.remove('is-blurred');" 
+      class="absolute top-6 right-8 text-slate-300 hover:text-rose-500 text-3xl transition-colors">&times;</button>
+
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-rose-50 rounded-2xl mb-4">
+        <span class="text-3xl">📦</span>
+      </div>
+      <h2 class="text-2xl font-black text-slate-800 tracking-tight">New Return Entry</h2>
+      <p class="text-slate-400 text-xs font-bold uppercase mt-1 tracking-widest">Customer Support Panel</p>
+    </div>
+
+    <form onsubmit="
+      event.preventDefault(); 
+      alert('✅ Return Case #' + this.rid.value + ' Created!'); 
+      this.reset(); 
+      document.getElementById('returnModal').classList.replace('flex', 'hidden'); 
+      document.getElementById('mainContent').classList.remove('is-blurred');" 
+      class="space-y-4">
+
+      <div>
+        <label class="text-[10px] font-bold text-slate-400 uppercase ml-1 mb-1 block">Return Reference</label>
+        <input name="rid" type="text" placeholder="e.g. RET-990" required
+          class="w-full py-3.5 px-4 rounded-2xl bg-slate-50 border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-rose-500 outline-none transition-all font-medium">
+      </div>
+
+      <div>
+        <label class="text-[10px] font-bold text-slate-400 uppercase ml-1 mb-1 block">Product Detail</label>
+        <input name="pname" type="text" placeholder="Product Name" required
+          class="w-full py-3.5 px-4 rounded-2xl bg-slate-50 border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-rose-500 outline-none transition-all font-medium">
+      </div>
+
+      <div>
+        <label class="text-[10px] font-bold text-slate-400 uppercase ml-1 mb-1 block">Priority Status</label>
+        <select required class="w-full py-3.5 px-4 rounded-2xl bg-slate-50 border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-rose-500 outline-none cursor-pointer font-medium text-slate-600">
+          <option value="">Select Status</option>
+          <option>Pending</option>
+          <option>Approved</option>
+          <option>Rejected</option>
+        </select>
+      </div>
+
+      <div class="flex gap-4 pt-4">
+        <button type="submit"
+          class="flex-1 bg-gradient-to-r from-rose-500 to-rose-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-rose-100 hover:scale-[1.02] active:scale-95 transition-all">
+          CREATE CASE
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

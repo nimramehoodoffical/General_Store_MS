@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Ledger & Stock Entry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .status-pulse { animation: pulse 2.5s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: .5; } 100% { opacity: 1; } }
+        .row-accent:hover { border-left: 4px solid #4f46e5; }
+
+        /* Modal classes for visibility toggle */
+        .modal-active { display: flex !important; }
+    </style>
+</head>
+<body class="bg-[#f3f4f6] p-4 md:p-10">
+
+<div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-end mb-8 px-2">
+        <div>
+            <span class="text-indigo-600 font-extrabold text-sm uppercase tracking-[0.2em]">Inventory Management</span>
+            <h1 class="text-3xl font-black text-slate-800 tracking-tight">Purchase Ledger</h1>
+            <p class="text-slate-500 font-medium">Metro Wholesale Mart <span class="mx-2 text-slate-300">|</span> Q1 Finance Cycle 2026</p>
+        </div>
+        <div class="flex gap-3">
+            <button class="bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 transition shadow-sm">Export</button>
+            <button onclick="document.getElementById('inventoryModal').classList.add('modal-active')" 
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-xl shadow-indigo-200 transition-all active:scale-95">
+                + New Procurement
+            </button>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-[2rem] shadow-2xl shadow-slate-200/60 border border-slate-100 overflow-hidden mb-10">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50/80 border-b border-slate-100">
+                        <th class="px-8 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">ID</th>
+                        <th class="px-6 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">Date</th>
+                        <th class="px-6 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">Item</th>
+                        <th class="px-6 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest text-center">Quantity</th>
+                        <th class="px-6 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">Cost</th>
+                        <th class="px-6 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest text-center">Status</th>
+                        <th class="px-8 py-5 text-[11px] font-extrabold text-slate-400 uppercase tracking-widest text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50">
+                    <tr class="row-accent hover:bg-slate-50/50 transition-all duration-150">
+                        <td class="px-8 py-5 font-mono font-bold text-indigo-600">#PUR-8821</td>
+                        <td class="px-6 py-5 text-slate-500 text-sm font-medium">Feb 22, 2026</td>
+                        <td class="px-6 py-5">Fresh Milk 1L</td>
+                        <td class="px-6 py-5 text-center">25 Units</td>
+                        <td class="px-6 py-5 font-bold">Rs 45,000</td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-700 border border-emerald-200 uppercase tracking-tighter">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 status-pulse"></span> Settled
+                            </span>
+                        </td>
+                        <td class="px-8 py-5 text-right">
+                            <button class="text-slate-300 hover:text-indigo-600 transition tracking-tighter text-xs font-bold uppercase px-3 py-1 hover:bg-indigo-50 rounded-lg">Details</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="inventoryModal" 
+     onclick="if(event.target === this) this.classList.remove('modal-active')"
+     class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden justify-center items-center z-50 p-6">
+    
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-[2.5rem] shadow-2xl p-8 relative">
+        <button onclick="document.getElementById('inventoryModal').classList.remove('modal-active')" 
+                class="absolute top-6 right-6 text-slate-300 hover:text-rose-500 transition-colors text-2xl font-light">&times;</button>
+        
+        <div class="mb-6">
+            <h2 class="text-xl font-black text-slate-800 uppercase tracking-tight">Inventory Intake</h2>
+            <p class="text-xs text-slate-400 font-medium">Register new stock arrival in warehouse</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('Stock Confirmed!'); this.reset(); document.getElementById('inventoryModal').classList.remove('modal-active')" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Entry Date</label>
+                    <input type="date" required class="w-full mt-1.5 p-3 text-sm bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-indigo-500 outline-none font-semibold text-slate-600">
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Vendor</label>
+                    <select class="w-full mt-1.5 p-3 text-sm bg-slate-50 border-none rounded-2xl outline-none font-semibold text-slate-600">
+                        <option>Metro Wholesale</option>
+                        <option>Imtiaz Super</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Product Description</label>
+                <input type="text" placeholder="e.g. Cooking Oil 5L" required class="w-full mt-1.5 p-3 text-sm bg-slate-50 border-none rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-600">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <input type="text" placeholder="Category" class="p-3 text-sm border-none rounded-2xl outline-none bg-slate-50 font-semibold text-slate-600">
+                <input type="text" placeholder="Placement (e.g. A1)" class="p-3 text-sm border-none rounded-2xl outline-none bg-slate-50 font-semibold text-slate-600">
+            </div>
+
+            <div class="bg-emerald-50/50 p-5 rounded-[1.5rem] border border-emerald-100 space-y-4">
+                <div class="grid grid-cols-3 gap-3">
+                    <input type="number" placeholder="Cartons" class="p-2.5 text-xs border-none rounded-xl outline-none bg-white font-bold text-emerald-700">
+                    <input type="number" placeholder="Pcs/Ctn" class="p-2.5 text-xs border-none rounded-xl outline-none bg-white font-bold text-emerald-700">
+                    <input type="date" title="Expiry Date" class="p-2.5 text-[10px] border-none rounded-xl outline-none bg-white font-bold text-emerald-700">
+                </div>
+                <div class="flex justify-between items-center px-1">
+                    <div>
+                        <span class="text-[10px] text-emerald-600 font-black uppercase block">Net Payable</span>
+                        <span class="text-xl font-black text-slate-900">Rs 0.00</span>
+                    </div>
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-indigo-200 transition">Confirm</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
