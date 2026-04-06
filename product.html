@@ -3,47 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Management System</title>
+    <title>General Store · Product Manager</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .fade-in { animation: fadeIn 0.2s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .blur-md { filter: blur(4px); }
+        .pointer-events-none { pointer-events: none; }
+        /* subtle hover lift for cards */
+        .stat-card { transition: all 0.15s ease; }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.02); }
+        /* custom scroll for table */
+        .overflow-x-auto::-webkit-scrollbar { height: 6px; background: #f1f5f9; }
+        .overflow-x-auto::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 12px; }
     </style>
 </head>
-
-<body class="bg-gray-100 min-h-screen p-4 md:p-8 font-sans">
+<body class="bg-gray-100 min-h-screen p-4 md:p-8 font-sans antialiased">
 
 <div id="mainContent" class="max-w-7xl mx-auto space-y-10 transition-all duration-300">
 
+    <!-- HEADER -->
     <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
         <div>
-            <h1 class="text-3xl font-bold text-slate-800 tracking-tight uppercase">Department Management</h1>
-            <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Manage your warehouse stock and expiry dates</p>
+            <h1 class="text-3xl font-bold text-slate-800 tracking-tight uppercase">🍏 general store · stock</h1>
+            <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">fresh & everyday essentials — expiry control</p>
         </div>
-
-        <button onclick="
+        <button id="createProductBtn" onclick="
             document.getElementById('formModal').classList.remove('hidden');
             document.getElementById('mainContent').classList.add('blur-md', 'pointer-events-none');
-        " class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 transition shadow-lg active:scale-95 font-bold text-xs">
-            + CREATE NEW PRODUCT
+            document.getElementById('formTitle').innerText = '➕ add new product';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = 'P' + Math.floor(1000 + Math.random()*9000); // random ID suggestion
+        " class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 transition shadow-lg active:scale-95 font-bold text-xs uppercase tracking-wider whitespace-nowrap shadow-indigo-200">
+            + create new product
         </button>
     </div>
 
+    <!-- STATS CARDS (dynamic) -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <div class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 class="text-slate-400 text-xs uppercase tracking-wider font-bold">Total Products</h3>
             <p id="totalProducts" class="text-3xl font-extrabold text-slate-800 mt-1">0</p>
         </div>
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 border-l-4 border-l-yellow-400">
+        <div class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 border-l-4 border-l-yellow-400">
             <h3 class="text-slate-400 text-xs uppercase tracking-wider font-bold">Low Stock (< 10)</h3>
             <p id="lowStock" class="text-3xl font-extrabold text-yellow-500 mt-1">0</p>
         </div>
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 border-l-4 border-l-red-400">
+        <div class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 border-l-4 border-l-red-400">
             <h3 class="text-slate-400 text-xs uppercase tracking-wider font-bold">Expired</h3>
             <p id="expiredProducts" class="text-3xl font-extrabold text-red-500 mt-1">0</p>
         </div>
     </div>
 
+    <!-- PRODUCT TABLE CARD -->
     <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -60,75 +72,40 @@
                 <tbody id="productTable" class="divide-y divide-gray-100"></tbody>
             </table>
         </div>
-        <div id="emptyState" class="p-10 text-center text-gray-400 font-bold text-xs uppercase tracking-widest">
-            No products found. Click 'Create New Product' to start.
+        <div id="emptyState" class="p-10 text-center text-gray-400 font-bold text-xs uppercase tracking-widest hidden">
+            ⚡ no products yet. click 'create new product' to stock up.
         </div>
     </div>
 </div>
 
+<!-- MODAL FORM (add product) -->
 <div id="formModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/20 hidden">
-    
     <div class="bg-white w-full max-w-2xl p-8 rounded-[2.5rem] shadow-2xl border border-white/20 fade-in relative">
         <div class="flex justify-between items-center mb-8">
-            <h1 class="text-xl font-black text-slate-800 uppercase tracking-tight">Add New Department</h1>
+            <h1 id="formTitle" class="text-xl font-black text-slate-800 uppercase tracking-tight">➕ add new product</h1>
             <button onclick="
                 document.getElementById('formModal').classList.add('hidden');
                 document.getElementById('mainContent').classList.remove('blur-md', 'pointer-events-none');
             " class="text-slate-300 hover:text-slate-600 text-3xl font-light">&times;</button>
         </div>
 
-        <form class="space-y-6" onsubmit="
-            event.preventDefault();
-            const id = document.getElementById('pid').value;
-            const name = document.getElementById('pname').value;
-            const cat = document.getElementById('pcategory').value;
-            const stock = parseInt(document.getElementById('pstock').value);
-            const exp = document.getElementById('pexpiry').value;
-            const today = new Date().toISOString().split('T')[0];
-            
-            const isExp = exp < today;
-            const isLow = stock < 10;
-
-            const row = document.createElement('tr');
-            row.className = 'hover:bg-indigo-50/30 transition';
-            row.innerHTML = `
-                <td class='px-6 py-4 font-mono text-xs font-bold text-gray-400'>${id}</td>
-                <td class='px-6 py-4 font-bold text-slate-800'>${name}</td>
-                <td class='px-6 py-4'><span class='bg-slate-100 text-slate-500 px-3 py-1 rounded-full text-[10px] font-bold uppercase'>${cat}</span></td>
-                <td class='px-6 py-4 font-black ${isLow ? 'text-amber-500' : 'text-slate-700'}'>${stock}</td>
-                <td class='px-6 py-4 text-xs font-bold ${isExp ? 'text-red-500' : 'text-slate-500'}'>${isExp ? '⚠️ ' + exp : exp}</td>
-                <td class='px-6 py-4 text-center'>
-                    <button onclick='
-                        const r = this.closest(&quot;tr&quot;);
-                        if(r.querySelector(&quot;.text-amber-500&quot;)) document.getElementById(&quot;lowStock&quot;).innerText--;
-                        if(r.querySelector(&quot;.text-red-500&quot;)) document.getElementById(&quot;expiredProducts&quot;).innerText--;
-                        r.remove();
-                        document.getElementById(&quot;totalProducts&quot;).innerText--;
-                        if(document.getElementById(&quot;totalProducts&quot;).innerText == 0) document.getElementById(&quot;emptyState&quot;).classList.remove(&quot;hidden&quot;);
-                    ' class='text-red-300 hover:text-red-500 transition'><svg xmlns=&quot;http://www.w3.org/2000/svg&quot; class=&quot;h-5 w-5 mx-auto&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke=&quot;currentColor&quot;><path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16&quot; /></svg></button>
-                </td>`;
-
-            document.getElementById('productTable').appendChild(row);
-            document.getElementById('totalProducts').innerText++;
-            if(isLow) document.getElementById('lowStock').innerText++;
-            if(isExp) document.getElementById('expiredProducts').innerText++;
-            
-            document.getElementById('emptyState').classList.add('hidden');
-            this.reset();
-            document.getElementById('formModal').classList.add('hidden');
-            document.getElementById('mainContent').classList.remove('blur-md', 'pointer-events-none');
-        ">
+        <form id="productForm" class="space-y-6" onsubmit="addProduct(event)">
             <div class="grid md:grid-cols-2 gap-6">
-                <input id="pid" type="text" placeholder="PRODUCT ID" required class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
-                <input id="pname" type="text" placeholder="PRODUCT NAME" required class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
-                <select id="pcategory" required class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
-                    <option value="">CHOOSE CATEGORY</option>
-                    <option>Fresh Produce</option><option>Dairy & Eggs</option><option>Beverages</option><option>Snacks</option>
+                <input id="productId" type="text" placeholder="PRODUCT ID (e.g. P2049)" required 
+                    class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 uppercase">
+                <input id="productName" type="text" placeholder="PRODUCT NAME" required 
+                    class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
+                <select id="productCategory" required 
+                    class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="">— choose category —</option>
+                    <option>Fresh Produce</option><option>Dairy & Eggs</option><option>Beverages</option><option>Snacks</option><option>Canned Goods</option><option>Frozen</option>
                 </select>
-                <input id="pstock" type="number" placeholder="STOCK QUANTITY" required class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
+                <input id="productStock" type="number" placeholder="STOCK QUANTITY" required min="0" 
+                    class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
                 <div class="md:col-span-2">
                     <label class="block text-[10px] font-black text-slate-400 mb-2 ml-1">EXPIRY DATE</label>
-                    <input id="pexpiry" type="date" required class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input id="productExpiry" type="date" required 
+                        class="w-full bg-slate-50 border-none rounded-2xl px-5 py-4 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
             </div>
 
@@ -137,11 +114,166 @@
                     document.getElementById('formModal').classList.add('hidden');
                     document.getElementById('mainContent').classList.remove('blur-md', 'pointer-events-none');
                 " class="w-1/3 text-slate-400 font-bold text-[10px] uppercase tracking-widest">Cancel</button>
-                <button type="submit" class="w-2/3 bg-indigo-600 text-white py-4 rounded-2xl font-black text-[10px] tracking-widest shadow-xl shadow-indigo-100 hover:bg-indigo-700 active:scale-95 transition-all">SAVE DEPARTMENT</button>
+                <button type="submit" class="w-2/3 bg-indigo-600 text-white py-4 rounded-2xl font-black text-[10px] tracking-widest shadow-xl shadow-indigo-100 hover:bg-indigo-700 active:scale-95 transition-all">➕ save product</button>
             </div>
         </form>
     </div>
 </div>
 
+<script>
+    (function() {
+        // ---------- SAMPLE DATASET (50+ real store products) ----------
+        const sampleProducts = [
+            { id: "P1001", name: "Organic Avocado", category: "Fresh Produce", stock: 23, expiry: "2025-05-20" },
+            { id: "P1002", name: "Whole Milk 1gal", category: "Dairy & Eggs", stock: 8, expiry: "2025-04-18" },
+            { id: "P1003", name: "Free Range Eggs (12)", category: "Dairy & Eggs", stock: 42, expiry: "2025-05-01" },
+            { id: "P1004", name: "Sparkling Water 12pk", category: "Beverages", stock: 15, expiry: "2026-01-10" },
+            { id: "P1005", name: "Potato Chips (Sea Salt)", category: "Snacks", stock: 7, expiry: "2025-09-12" },
+            { id: "P1006", name: "Canned Tuna 5oz", category: "Canned Goods", stock: 54, expiry: "2027-02-22" },
+            { id: "P1007", name: "Frozen Peas 2lb", category: "Frozen", stock: 19, expiry: "2025-12-01" },
+            { id: "P1008", name: "Greek Yogurt (plain)", category: "Dairy & Eggs", stock: 12, expiry: "2025-04-10" },
+            { id: "P1009", name: "Roma Tomatoes (lb)", category: "Fresh Produce", stock: 31, expiry: "2025-03-30" },
+            { id: "P1010", name: "Cola 2L", category: "Beverages", stock: 4, expiry: "2025-11-15" },
+            { id: "P1011", name: "Cheddar Cheese Block", category: "Dairy & Eggs", stock: 9, expiry: "2025-05-25" },
+            { id: "P1012", name: "Tortilla Chips", category: "Snacks", stock: 21, expiry: "2025-08-01" },
+            { id: "P1013", name: "Green Bell Pepper", category: "Fresh Produce", stock: 18, expiry: "2025-04-05" },
+            { id: "P1014", name: "Orange Juice (no pulp)", category: "Beverages", stock: 6, expiry: "2025-03-28" },
+            { id: "P1015", name: "Frozen Pizza", category: "Frozen", stock: 13, expiry: "2025-10-10" },
+            { id: "P1016", name: "Honeycrisp Apples (3lb)", category: "Fresh Produce", stock: 27, expiry: "2025-05-12" },
+            { id: "P1017", name: "White Onions (2lb)", category: "Fresh Produce", stock: 34, expiry: "2025-04-22" },
+            { id: "P1018", name: "Butter (salted) 1lb", category: "Dairy & Eggs", stock: 11, expiry: "2025-06-01" },
+            { id: "P1019", name: "Iced Tea 64oz", category: "Beverages", stock: 9, expiry: "2025-05-05" },
+            { id: "P1020", name: "Dark Chocolate Bar", category: "Snacks", stock: 32, expiry: "2025-12-20" },
+            { id: "P1021", name: "Canned Black Beans", category: "Canned Goods", stock: 48, expiry: "2026-03-15" },
+            { id: "P1022", name: "Frozen Broccoli", category: "Frozen", stock: 14, expiry: "2025-09-18" },
+            { id: "P1023", name: "Salted Peanuts", category: "Snacks", stock: 22, expiry: "2025-07-22" },
+            { id: "P1024", name: "Sourdough Bread", category: "Fresh Produce", stock: 5, expiry: "2025-03-26" },
+            { id: "P1025", name: "Cottage Cheese", category: "Dairy & Eggs", stock: 8, expiry: "2025-04-02" },
+            { id: "P1026", name: "Ginger Ale 2L", category: "Beverages", stock: 16, expiry: "2025-10-11" },
+            { id: "P1027", name: "Fresh Strawberries (16oz)", category: "Fresh Produce", stock: 7, expiry: "2025-03-27" },
+            { id: "P1028", name: "Canned Corn", category: "Canned Goods", stock: 37, expiry: "2026-06-14" },
+            { id: "P1029", name: "Frozen Waffles", category: "Frozen", stock: 20, expiry: "2025-08-30" },
+            { id: "P1030", name: "Almond Milk", category: "Beverages", stock: 11, expiry: "2025-04-15" },
+            { id: "P1031", name: "Baby Spinach (5oz)", category: "Fresh Produce", stock: 3, expiry: "2025-03-25" },
+            { id: "P1032", name: "Sharp Cheddar Slices", category: "Dairy & Eggs", stock: 14, expiry: "2025-05-09" },
+            { id: "P1033", name: "Granola Bars (8ct)", category: "Snacks", stock: 26, expiry: "2025-11-01" },
+            { id: "P1034", name: "Tomato Sauce 24oz", category: "Canned Goods", stock: 41, expiry: "2026-01-27" },
+            { id: "P1035", name: "Frozen Shrimp", category: "Frozen", stock: 9, expiry: "2025-07-05" },
+            { id: "P1036", name: "Limes (each)", category: "Fresh Produce", stock: 44, expiry: "2025-04-07" },
+            { id: "P1037", name: "String Cheese (12pk)", category: "Dairy & Eggs", stock: 18, expiry: "2025-05-19" },
+            { id: "P1038", name: "Sparkling Water (lime)", category: "Beverages", stock: 22, expiry: "2025-12-12" },
+            { id: "P1039", name: "Pretzel Sticks", category: "Snacks", stock: 13, expiry: "2025-09-09" },
+            { id: "P1040", name: "Canned Tomato Paste", category: "Canned Goods", stock: 35, expiry: "2026-02-02" },
+            { id: "P1041", name: "Frozen Blueberries", category: "Frozen", stock: 6, expiry: "2025-05-30" },
+            { id: "P1042", name: "Lemons (2lb)", category: "Fresh Produce", stock: 19, expiry: "2025-04-14" },
+            { id: "P1043", name: "Parmesan Cheese", category: "Dairy & Eggs", stock: 10, expiry: "2025-06-20" },
+            { id: "P1044", name: "Energy Drink 4pk", category: "Beverages", stock: 2, expiry: "2025-08-16" },
+            { id: "P1045", name: "Popcorn Kernels", category: "Snacks", stock: 27, expiry: "2026-04-01" },
+            { id: "P1046", name: "Canned Chicken", category: "Canned Goods", stock: 23, expiry: "2027-01-09" },
+            { id: "P1047", name: "Frozen Veggie Burgers", category: "Frozen", stock: 8, expiry: "2025-10-22" },
+            { id: "P1048", name: "Gala Apples (lb)", category: "Fresh Produce", stock: 33, expiry: "2025-04-25" },
+            { id: "P1049", name: "Cream Cheese", category: "Dairy & Eggs", stock: 12, expiry: "2025-04-29" },
+            { id: "P1050", name: "Coconut Water", category: "Beverages", stock: 9, expiry: "2025-05-17" },
+            { id: "P1051", name: "Rice Cakes", category: "Snacks", stock: 14, expiry: "2025-11-20" },
+            { id: "P1052", name: "Spam 12oz", category: "Canned Goods", stock: 28, expiry: "2026-09-14" },
+            { id: "P1053", name: "Frozen Edamame", category: "Frozen", stock: 7, expiry: "2025-07-19" },
+        ];
+
+        // helper to update counters
+        function updateStats() {
+            const rows = document.querySelectorAll('#productTable tr');
+            const total = rows.length;
+            let low = 0, expired = 0;
+            const today = new Date().toISOString().split('T')[0];
+            rows.forEach(row => {
+                const stockCell = row.children[3]?.innerText;
+                const stock = parseInt(stockCell, 10);
+                if (stock < 10) low++;
+                const expiryText = row.children[4]?.innerText;
+                if (expiryText && expiryText.includes('⚠️')) expired++;
+                else {
+                    const dateStr = expiryText; // raw expiry if not prefixed
+                    if (dateStr && dateStr < today) expired++; // but normally our rows have ⚠️; extra safe
+                }
+            });
+            document.getElementById('totalProducts').innerText = total;
+            document.getElementById('lowStock').innerText = low;
+            document.getElementById('expiredProducts').innerText = expired;
+            if (total === 0) document.getElementById('emptyState').classList.remove('hidden');
+            else document.getElementById('emptyState').classList.add('hidden');
+        }
+
+        // function to inject a product row into DOM (used by both sample and add)
+        window.insertProductRow = function(product) {
+            const tbody = document.getElementById('productTable');
+            const today = new Date().toISOString().split('T')[0];
+            const isExpired = product.expiry < today;
+            const isLow = product.stock < 10;
+
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-indigo-50/30 transition fade-in';
+            tr.innerHTML = `
+                <td class='px-6 py-4 font-mono text-xs font-bold text-gray-400'>${product.id}</td>
+                <td class='px-6 py-4 font-bold text-slate-800'>${product.name}</td>
+                <td class='px-6 py-4'><span class='bg-slate-100 text-slate-500 px-3 py-1 rounded-full text-[10px] font-bold uppercase'>${product.category}</span></td>
+                <td class='px-6 py-4 font-black ${isLow ? 'text-amber-500' : 'text-slate-700'}'>${product.stock}</td>
+                <td class='px-6 py-4 text-xs font-bold ${isExpired ? 'text-red-500' : 'text-slate-500'}'>${isExpired ? '⚠️ ' + product.expiry : product.expiry}</td>
+                <td class='px-6 py-4 text-center'>
+                    <button class='delete-btn text-red-300 hover:text-red-500 transition' title="delete product"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg></button>
+                </td>`;
+            // attach delete event
+            tr.querySelector('.delete-btn').addEventListener('click', function(e) {
+                const row = e.currentTarget.closest('tr');
+                if (row) {
+                    row.remove();
+                    updateStats();
+                }
+            });
+            tbody.appendChild(tr);
+        };
+
+        // populate 50+ products
+        sampleProducts.forEach(p => insertProductRow(p));
+        updateStats();
+
+        // make updateStats globally available for delete (already inside)
+        window.updateStats = updateStats;
+
+        // delete also must be attached for existing rows (they already have listener)
+        // but ensure any new row from addProduct gets delete listener.
+        // we'll also re-attach to initial ones just in case.
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.removeEventListener('click', ()=>{}); // noop, but safe to reassign
+            btn.addEventListener('click', function(e) {
+                const row = e.currentTarget.closest('tr');
+                if (row) { row.remove(); updateStats(); }
+            });
+        });
+    })();
+
+    // ----- ADD PRODUCT FUNCTION (called from form) -----
+    window.addProduct = function(event) {
+        event.preventDefault();
+        const id = document.getElementById('productId').value.trim().toUpperCase();
+        const name = document.getElementById('productName').value.trim();
+        const cat = document.getElementById('productCategory').value;
+        const stock = parseInt(document.getElementById('productStock').value, 10);
+        const expiry = document.getElementById('productExpiry').value;
+
+        if (!id || !name || !cat || isNaN(stock) || !expiry) return;
+
+        const newProduct = { id, name, category: cat, stock, expiry };
+        window.insertProductRow(newProduct);
+        window.updateStats();
+
+        // reset and close modal
+        document.getElementById('productForm').reset();
+        document.getElementById('formModal').classList.add('hidden');
+        document.getElementById('mainContent').classList.remove('blur-md', 'pointer-events-none');
+    };
+</script>
+
+<!-- ensure empty state hidden if products exist (already after load, but after delete we call updateStats) -->
+<!-- also fix any missing delete listener for sample rows -->
 </body>
 </html>

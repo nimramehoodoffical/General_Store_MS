@@ -1,104 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Sale System</title>
-<script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Sale System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Global variable to track total profit
+        let globalNetProfit = 0;
 
-<body class="bg-slate-50 font-sans">
+        function updateGlobalProfit(amount) {
+            globalNetProfit += amount;
+            document.getElementById('netProfitVal').innerText = `Rs ${globalNetProfit.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        }
 
-<div class="max-w-7xl mx-auto p-6">
+        function deleteRow(btn, profitAmount) {
+            btn.parentElement.parentElement.remove();
+            updateGlobalProfit(-profitAmount);
+        }
 
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-        <div>
-            <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Daily Sale System</h1>
-            <p class="text-sm text-slate-500">Manage your transactions in one place</p>
-        </div>
-
-        <div class="flex items-center gap-3">
-            <button onclick="document.getElementById('saleModal').style.display='flex'" 
-                class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold px-6 py-3 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95">
-                + New Sale Entry
-            </button>
-        </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-            <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Retail Profit</p>
-            <p class="text-2xl font-black text-emerald-600 mt-1">20%</p>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-            <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Wholesale Profit</p>
-            <p class="text-2xl font-black text-purple-600 mt-1">10%</p>
-        </div>
-
-        <div id="totalProfitCard" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-            <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Today's Net Profit</p>
-            <p id="netProfitVal" class="text-2xl font-black text-slate-800 mt-1">Rs 0.00</p>
-        </div>
-
-        <div class="bg-indigo-600 p-5 rounded-2xl shadow-lg shadow-indigo-100 text-white">
-            <p class="text-xs uppercase font-bold tracking-wider opacity-80">System Status</p>
-            <p class="text-2xl font-black mt-1 tracking-wide">OPERATIONAL</p>
-        </div>
-    </div>
-
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-            <h2 class="text-lg font-bold text-slate-700">Recent Sale Records</h2>
-            <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase">Real-time Update</span>
-        </div>
-        
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-                <thead>
-                    <tr class="text-slate-400 uppercase text-[11px] font-black tracking-widest bg-slate-50/80 border-b">
-                        <th class="py-4 px-6">SaleID</th>
-                        <th class="py-4 px-6">Retail Amount</th>
-                        <th class="py-4 px-6">Wholesale Amount</th>
-                        <th class="py-4 px-6">Retail Profit</th>
-                        <th class="py-4 px-6">HS Profit</th>
-                        <th class="py-4 px-6">Net Total</th>
-                        <th class="py-4 px-6 text-center">Action</th>
-                    </tr>
-                </thead>
-                <tbody id="saleTable" class="divide-y divide-slate-100">
-                    </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-<div id="saleModal" style="display:none;" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center z-50 p-4">
-
-    <div class="bg-white w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl relative border border-slate-100">
-        <div class="mb-6 text-center">
-            <h2 class="text-2xl font-black text-slate-800">Add New Sale</h2>
-            <p class="text-sm text-slate-400">Enter transaction details below</p>
-        </div>
-
-        <form id="saleForm" class="space-y-4" onsubmit="
+        function handleFormSubmit(event, form) {
             event.preventDefault();
             const r = parseFloat(document.getElementById('retailAmt').value) || 0;
             const w = parseFloat(document.getElementById('wholesaleAmt').value) || 0;
+            
             const rp = (r * 0.20);
             const wp = (w * 0.10);
             const ts = (r + w);
             const netP = (rp + wp);
+
+            const saleId = Math.floor(Math.random() * 9000) + 1000;
             
             const row = `<tr class='hover:bg-slate-50 transition-colors group'>
-                <td class='py-4 px-6 font-bold text-slate-400 text-xs'>#S-${Math.floor(Math.random() * 9000) + 1000}</td>
+                <td class='py-4 px-6 font-bold text-slate-400 text-xs'>#S-${saleId}</td>
                 <td class='py-4 px-6 font-semibold text-slate-700'>Rs ${r.toLocaleString()}</td>
                 <td class='py-4 px-6 font-semibold text-slate-700'>Rs ${w.toLocaleString()}</td>
                 <td class='py-4 px-6 text-emerald-600 font-bold'>+ Rs ${rp.toFixed(2)}</td>
                 <td class='py-4 px-6 text-purple-600 font-bold'>+ Rs ${wp.toFixed(2)}</td>
                 <td class='py-4 px-6 font-black text-slate-900'>Rs ${ts.toLocaleString()}</td>
                 <td class='py-4 px-6 text-center'>
-                    <button onclick='this.parentElement.parentElement.remove()' class='text-slate-300 hover:text-rose-500 transition-colors'>
+                    <button onclick='deleteRow(this, ${netP})' class='text-slate-300 hover:text-rose-500 transition-colors'>
                         <svg xmlns='http://www.w3.org/2000/svg' class='h-5 w-5 mx-auto' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
                           <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16' />
                         </svg>
@@ -106,59 +47,128 @@
                 </td>
             </tr>`;
             
-            document.getElementById('saleTable').innerHTML = row + document.getElementById('saleTable').innerHTML;
-            this.reset();
+            document.getElementById('saleTable').insertAdjacentHTML('afterbegin', row);
+            updateGlobalProfit(netP);
+            
+            form.reset();
+            document.getElementById('tSaleDisp').innerText = "Rs 0";
+            document.getElementById('rProfitDisp').value = "Rs 0.00";
+            document.getElementById('wProfitDispInput').value = "Rs 0.00"; // Fixed ID reference
             document.getElementById('saleModal').style.display='none';
-        ">
+        }
+    </script>
+</head>
 
-            <div class="space-y-1">
-                <label class="text-[10px] font-black text-slate-400 uppercase ml-1">Retail Amount</label>
-                <input type="number" id="retailAmt" placeholder="0.00" required oninput="
-                    const r = parseFloat(this.value) || 0;
-                    document.getElementById('rProfitDisp').value = 'Rs ' + (r * 0.20).toFixed(2);
-                    const w = parseFloat(document.getElementById('wholesaleAmt').value) || 0;
-                    document.getElementById('tSaleDisp').innerText = 'Rs ' + (r + w).toLocaleString();
-                " class="w-full px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all font-semibold">
+<body class="bg-slate-50 font-sans">
+    <div class="max-w-7xl mx-auto p-6">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Daily Sale System</h1>
+                <p class="text-sm text-slate-500">Manage your transactions in one place</p>
             </div>
+            <button onclick="document.getElementById('saleModal').style.display='flex'" 
+                class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold px-6 py-3 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95">
+                + New Sale Entry
+            </button>
+        </div>
 
-            <div class="space-y-1">
-                <label class="text-[10px] font-black text-slate-400 uppercase ml-1">Wholesale Amount</label>
-                <input type="number" id="wholesaleAmt" placeholder="0.00" required oninput="
-                    const w = parseFloat(this.value) || 0;
-                    document.getElementById('wProfitDisp').value = 'Rs ' + (w * 0.10).toFixed(2);
-                    const r = parseFloat(document.getElementById('retailAmt').value) || 0;
-                    document.getElementById('tSaleDisp').innerText = 'Rs ' + (r + w).toLocaleString();
-                " class="w-full px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all font-semibold">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Retail Profit</p>
+                <p class="text-2xl font-black text-emerald-600 mt-1">20%</p>
             </div>
-
-            <div class="grid grid-cols-2 gap-4 pt-2">
-                <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-100">
-                    <label class="block text-[9px] font-black text-emerald-600 uppercase mb-1">Retail Profit</label>
-                    <input type="text" id="rProfitDisp" readonly value="Rs 0.00" class="bg-transparent font-bold text-emerald-700 outline-none w-full">
-                </div>
-                <div class="p-3 bg-purple-50 rounded-2xl border border-purple-100">
-                    <label class="block text-[9px] font-black text-purple-600 uppercase mb-1">HS Profit</label>
-                    <input type="text" id="wProfitDisp" readonly value="Rs 0.00" class="bg-transparent font-bold text-purple-700 outline-none w-full">
-                </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Wholesale Profit</p>
+                <p class="text-2xl font-black text-purple-600 mt-1">10%</p>
             </div>
-
-            <div class="p-5 bg-slate-900 rounded-[1.5rem] mt-4 text-center shadow-xl shadow-slate-200">
-                <p class="text-[10px] font-black text-slate-400 uppercase mb-1">Total Bill Estimate</p>
-                <p id="tSaleDisp" class="text-3xl font-black text-white">Rs 0</p>
+            <div id="totalProfitCard" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Today's Net Profit</p>
+                <p id="netProfitVal" class="text-2xl font-black text-slate-800 mt-1">Rs 0.00</p>
             </div>
-
-            <div class="flex gap-3 pt-6">
-                <button type="button" onclick="document.getElementById('saleModal').style.display='none'"
-                    class="w-1/2 text-slate-400 hover:text-slate-600 font-bold py-4 transition-colors">Cancel</button>
-
-                <button type="submit"
-                    class="w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl font-black shadow-lg shadow-indigo-200 transition-all active:scale-95">
-                    CONFIRM
-                </button>
+            <div class="bg-indigo-600 p-5 rounded-2xl shadow-lg shadow-indigo-100 text-white">
+                <p class="text-xs uppercase font-bold tracking-wider opacity-80">System Status</p>
+                <p class="text-2xl font-black mt-1 tracking-wide">OPERATIONAL</p>
             </div>
-        </form>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                <h2 class="text-lg font-bold text-slate-700">Recent Sale Records</h2>
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase">Real-time Update</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="text-slate-400 uppercase text-[11px] font-black tracking-widest bg-slate-50/80 border-b">
+                            <th class="py-4 px-6">SaleID</th>
+                            <th class="py-4 px-6">Retail Amount</th>
+                            <th class="py-4 px-6">Wholesale Amount</th>
+                            <th class="py-4 px-6">Retail Profit</th>
+                            <th class="py-4 px-6">HS Profit</th>
+                            <th class="py-4 px-6">Net Total</th>
+                            <th class="py-4 px-6 text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="saleTable" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
     </div>
-</div>
 
+    <div id="saleModal" style="display:none;" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center z-50 p-4">
+        <div class="bg-white w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl relative border border-slate-100">
+            <div class="mb-6 text-center">
+                <h2 class="text-2xl font-black text-slate-800">Add New Sale</h2>
+                <p class="text-sm text-slate-400">Enter transaction details below</p>
+            </div>
+
+            <form id="saleForm" class="space-y-4" onsubmit="handleFormSubmit(event, this)">
+                <div class="space-y-1">
+                    <label class="text-[10px] font-black text-slate-400 uppercase ml-1">Retail Amount</label>
+                    <input type="number" id="retailAmt" placeholder="0.00" required oninput="
+                        const r = parseFloat(this.value) || 0;
+                        document.getElementById('rProfitDisp').value = 'Rs ' + (r * 0.20).toFixed(2);
+                        const w = parseFloat(document.getElementById('wholesaleAmt').value) || 0;
+                        document.getElementById('tSaleDisp').innerText = 'Rs ' + (r + w).toLocaleString();
+                    " class="w-full px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all font-semibold">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[10px] font-black text-slate-400 uppercase ml-1">Wholesale Amount</label>
+                    <input type="number" id="wholesaleAmt" placeholder="0.00" required oninput="
+                        const w = parseFloat(this.value) || 0;
+                        document.getElementById('wProfitDispInput').value = 'Rs ' + (w * 0.10).toFixed(2);
+                        const r = parseFloat(document.getElementById('retailAmt').value) || 0;
+                        document.getElementById('tSaleDisp').innerText = 'Rs ' + (r + w).toLocaleString();
+                    " class="w-full px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all font-semibold">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-100">
+                        <label class="block text-[9px] font-black text-emerald-600 uppercase mb-1">Retail Profit</label>
+                        <input type="text" id="rProfitDisp" readonly value="Rs 0.00" class="bg-transparent font-bold text-emerald-700 outline-none w-full">
+                    </div>
+                    <div class="p-3 bg-purple-50 rounded-2xl border border-purple-100">
+                        <label class="block text-[9px] font-black text-purple-600 uppercase mb-1">HS Profit</label>
+                        <input type="text" id="wProfitDispInput" readonly value="Rs 0.00" class="bg-transparent font-bold text-purple-700 outline-none w-full">
+                    </div>
+                </div>
+
+                <div class="p-5 bg-slate-900 rounded-[1.5rem] mt-4 text-center shadow-xl shadow-slate-200">
+                    <p class="text-[10px] font-black text-slate-400 uppercase mb-1">Total Bill Estimate</p>
+                    <p id="tSaleDisp" class="text-3xl font-black text-white">Rs 0</p>
+                </div>
+
+                <div class="flex gap-3 pt-6">
+                    <button type="button" onclick="document.getElementById('saleModal').style.display='none'"
+                        class="w-1/2 text-slate-400 hover:text-slate-600 font-bold py-4 transition-colors">Cancel</button>
+                    <button type="submit"
+                        class="w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl font-black shadow-lg shadow-indigo-200 transition-all active:scale-95">
+                        CONFIRM
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

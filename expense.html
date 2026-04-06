@@ -73,15 +73,109 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
 
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
-                <thead class="bg-slate-50/50 border-b border-slate-100">
-                    <tr>
-                        <th class="px-6 py-4 font-bold text-slate-500 text-[11px] uppercase tracking-wider">Reference</th>
-                        <th class="px-6 py-4 font-bold text-slate-500 text-[11px] uppercase tracking-wider">Date</th>
-                        <th class="px-6 py-4 font-bold text-slate-500 text-[11px] uppercase tracking-wider">Category</th>
-                        <th class="px-6 py-4 font-bold text-slate-500 text-[11px] uppercase tracking-wider">Value</th>
-                        <th class="px-6 py-4"></th>
-                    </tr>
-                </thead>
+               <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow p-6">
+
+    <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+
+            <!-- YOUR HEADER -->
+            <thead class="bg-slate-50/50 border-b border-slate-100">
+                <tr>
+                    <th class="px-6 py-4 font-bold text-slate-500 text-[11px] uppercase tracking-wider">Reference</th>
+                    <th class="px-6 py-4 font-bold text-slate-500 text-[11px] uppercase tracking-wider">Date</th>
+                    <th class="px-6 py-4 font-bold text-slate-500 text-[11px] uppercase tracking-wider">Category</th>
+                    <th class="px-6 py-4 font-bold text-slate-500 text-[11px] uppercase tracking-wider">Value</th>
+                    <th class="px-6 py-4"></th>
+                </tr>
+            </thead>
+
+            <!-- BODY -->
+            <tbody class="text-sm text-slate-700">
+
+                <tr class="border-b hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-medium">REF001</td>
+                    <td class="px-6 py-4">01-04-2026</td>
+                    <td class="px-6 py-4">
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-xs">Grocery</span>
+                    </td>
+                    <td class="px-6 py-4 font-semibold">Rs 2,500</td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="text-blue-500 hover:underline text-xs">Edit</button>
+                        <button class="text-red-500 hover:underline text-xs ml-3">Delete</button>
+                    </td>
+                </tr>
+
+                <tr class="border-b hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-medium">REF002</td>
+                    <td class="px-6 py-4">01-04-2026</td>
+                    <td class="px-6 py-4">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">Transport</span>
+                    </td>
+                    <td class="px-6 py-4 font-semibold">Rs 800</td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="text-blue-500 hover:underline text-xs">Edit</button>
+                        <button class="text-red-500 hover:underline text-xs ml-3">Delete</button>
+                    </td>
+                </tr>
+
+                <tr class="border-b hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-medium">REF003</td>
+                    <td class="px-6 py-4">02-04-2026</td>
+                    <td class="px-6 py-4">
+                        <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-xs">Utilities</span>
+                    </td>
+                    <td class="px-6 py-4 font-semibold">Rs 3,200</td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="text-blue-500 hover:underline text-xs">Edit</button>
+                        <button class="text-red-500 hover:underline text-xs ml-3">Delete</button>
+                    </td>
+                </tr>
+
+                 <tr class="border-b hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-medium">REF004</td>
+                    <td class="px-6 py-4">03-04-2026</td>
+                    <td class="px-6 py-4">
+                        <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-xs">"Health</span>
+                    </td>
+                    <td class="px-6 py-4 font-semibold">Rs 4,200</td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="text-blue-500 hover:underline text-xs">Edit</button>
+                        <button class="text-red-500 hover:underline text-xs ml-3">Delete</button>
+                    </td>
+                </tr>
+
+                <tr class="border-b hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-medium">REF004</td>
+                    <td class="px-6 py-4">02-04-2026</td>
+                    <td class="px-6 py-4">
+                        <span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-xs">Shopping</span>
+                    </td>
+                    <td class="px-6 py-4 font-semibold">Rs 5,000</td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="text-blue-500 hover:underline text-xs">Edit</button>
+                        <button class="text-red-500 hover:underline text-xs ml-3">Delete</button>
+                    </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-medium">REF005</td>
+                    <td class="px-6 py-4">03-04-2026</td>
+                    <td class="px-6 py-4">
+                        <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-xs">Food</span>
+                    </td>
+                    <td class="px-6 py-4 font-semibold">Rs 1,200</td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="text-blue-500 hover:underline text-xs">Edit</button>
+                        <button class="text-red-500 hover:underline text-xs ml-3">Delete</button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
                 <tbody id="expenseTableBody" class="divide-y divide-slate-50">
                     </tbody>
             </table>
